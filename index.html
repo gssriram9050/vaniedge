@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaniEdge — Offline-First Voice-to-Instruction Engine</title>
+  <meta name="description" content="Ultra-lightweight, zero-dependency offline-first voice-to-instruction engine. Everyday Access for All. 100% Local, zero cloud keys.">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎙️</text></svg>">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Top Global Header -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="brand-icon-wrapper">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+          <span class="pulse-dot"></span>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">VaniEdge</h1>
+            <span class="badge badge-accent">v1.0 Local</span>
+            <span class="badge badge-theme">Everyday Access for All</span>
+          </div>
+          <p class="brand-subtitle">Ultra-Lightweight Offline-First Voice-to-Instruction Engine</p>
+        </div>
+      </div>
+
+      <div class="nav-metrics">
+        <div class="privacy-pill" title="All voice processing is executed locally in your browser memory. No audio or text is ever sent to external cloud servers.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-icon">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="pill-text">100% Local · Zero Cloud Keys</span>
+        </div>
+
+        <div class="latency-pill" id="latencyBadge" title="Measured end-to-end edge transcription latency">
+          <span class="latency-dot" id="latencyDot"></span>
+          <span class="latency-label">Latency:</span>
+          <span class="latency-val" id="latencyVal">0 ms</span>
+        </div>
+
+        <a href="./pitch-deck.html" class="pitch-link-btn" title="View & Print 5-Slide 16:9 Pitch Deck (Ctrl+P to PDF)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="pill-icon">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          Pitch Deck
+        </a>
+      </div>
+    </header>
+
+    <!-- Main App Body -->
+    <main class="main-content">
+      <!-- Voice Input Deck -->
+      <section class="card input-card">
+        <div class="card-header">
+          <div class="language-selector-group">
+            <label for="langSelect" class="control-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="label-icon">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              Input Dialect:
+            </label>
+            <select id="langSelect" class="styled-select" aria-label="Select Spoken Language">
+              <option value="en-IN" selected>Indian English (en-IN)</option>
+              <option value="ta-IN">தமிழ் · Tamil (ta-IN)</option>
+              <option value="hi-IN">हिन्दी · Hindi (hi-IN)</option>
+            </select>
+          </div>
+
+          <div class="status-indicator-box">
+            <span class="status-dot" id="engineStatusDot"></span>
+            <span class="status-text" id="engineStatusText">Engine Ready</span>
+          </div>
+
+          <button id="simulateDemoBtn" class="btn btn-secondary simulate-btn" title="Click to simulate an instant vernacular voice command with realistic audio waveform and live latency timing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Simulate Offline Demo
+          </button>
+        </div>
+
+        <!-- Waveform Visualizer Visual Canvas -->
+        <div class="visualizer-container">
+          <canvas id="waveformCanvas" width="900" height="140"></canvas>
+          <div class="visualizer-overlay" id="visualizerOverlay">
+            <span class="overlay-state" id="visualizerStateText">HOLD SPACEBAR OR PRESS BUTTON TO SPEAK</span>
+          </div>
+        </div>
+
+        <!-- Controls: Hold to talk button & Modes -->
+        <div class="voice-action-hub">
+          <div class="action-btn-wrapper">
+            <button id="recordBtn" class="record-button" aria-label="Hold to talk or click to dictate">
+              <div class="button-ripple"></div>
+              <div class="button-inner">
+                <svg class="mic-svg" id="micSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span class="rec-spinner" id="recSpinner"></span>
+              </div>
+            </button>
+            <div class="shortcut-caption">
+              <kbd>Spacebar</kbd> Hold-to-Talk or Click
+            </div>
+          </div>
+        </div>
+
+        <!-- Toggles Bar -->
+        <div class="toggles-strip">
+          <div class="toggle-card">
+            <label class="switch" for="cleanPromptToggle">
+              <input type="checkbox" id="cleanPromptToggle">
+              <span class="slider round"></span>
+            </label>
+            <div class="toggle-info">
+              <div class="toggle-title">Clean Prompt</div>
+              <div class="toggle-desc">Strips fillers ("um", "uh", "like") into structured AI instruction</div>
+            </div>
+          </div>
+
+          <div class="toggle-card">
+            <label class="switch" for="voiceReplyToggle">
+              <input type="checkbox" id="voiceReplyToggle">
+              <span class="slider round"></span>
+            </label>
+            <div class="toggle-info">
+              <div class="toggle-title">Voice Reply</div>
+              <div class="toggle-desc">Native speech synthesis audio confirmation of latency</div>
+            </div>
+          </div>
+
+          <div class="toggle-card">
+            <label class="switch" for="autoCopyToggle">
+              <input type="checkbox" id="autoCopyToggle" checked>
+              <span class="slider round"></span>
+            </label>
+            <div class="toggle-info">
+              <div class="toggle-title">Auto Copy</div>
+              <div class="toggle-desc">Automatically copy clean instruction on final speech</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Monospace Instruction Output Card -->
+      <section class="card output-card">
+        <div class="output-header">
+          <div class="output-title-group">
+            <div class="code-terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span class="output-title">Instruction Output Card</span>
+            <span class="badge badge-mono" id="formatBadge">RAW TRANSCRIPT</span>
+          </div>
+
+          <div class="output-stats">
+            <span class="stat-item" id="wordCountStat">0 words</span>
+            <span class="stat-divider">·</span>
+            <span class="stat-item" id="charCountStat">0 chars</span>
+            <span class="stat-divider">·</span>
+            <span class="stat-item stat-speed" id="speedStat">0 ms edge</span>
+          </div>
+
+          <div class="output-actions">
+            <button id="copyBtn" class="btn btn-sm btn-primary" title="Copy to clipboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy
+            </button>
+            <button id="speakBtn" class="btn btn-sm btn-secondary" title="Speak current text aloud using browser TTS">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              Speak
+            </button>
+            <button id="downloadBtn" class="btn btn-sm btn-secondary" title="Download as text file">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export
+            </button>
+            <button id="clearBtn" class="btn btn-sm btn-ghost" title="Clear transcript">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Textarea with live interim ghost overlay -->
+        <div class="textarea-container">
+          <textarea id="transcriptOutput" class="monospace-textarea" placeholder="// Spoken instructions will appear here in real-time...&#10;// Hold Spacebar or click the microphone to begin.&#10;// Or click 'Simulate Offline Demo' for instant vernacular test." spellcheck="false"></textarea>
+          <div id="interimDisplay" class="interim-display"></div>
+        </div>
+
+        <div class="output-footer">
+          <div class="engine-info">
+            <span class="engine-chip">API: Web Speech + Web Audio</span>
+            <span class="engine-chip">Keys: 0 (Zero Backend)</span>
+            <span class="engine-chip">Mode: High Precision Edge</span>
+          </div>
+          <div class="timestamp-info" id="timestampInfo">Awaiting speech input...</div>
+        </div>
+      </section>
+
+      <!-- Architecture & Everyday Access for All Mission Section -->
+      <section class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-svg">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Zero Cloud Keys &amp; 100% Privacy</h3>
+          <p class="feature-desc">Audio is captured via the client-side Web Audio API and processed purely inside the browser sandbox. Zero tokens, zero API keys, and zero telemetry.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-svg">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature-title">Sub-100ms Edge Latency</h3>
+          <p class="feature-desc">By eliminating round-trip cloud network hops to remote transcription APIs, VaniEdge achieves instant transcription and structured prompt generation.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-svg">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Everyday Access for India</h3>
+          <p class="feature-desc">Tailored for Indian English (en-IN), Tamil (ta-IN), and Hindi (hi-IN) to bridge the digital divide for rural entrepreneurs, students, and vernacular workers.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-svg">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </div>
+          <h3 class="feature-title">Prompt Normalization Engine</h3>
+          <p class="feature-desc">Optional clean toggle strips conversational speech fillers ("um", "uh", "you know") without changing semantic intent, generating ready-to-run AI prompts.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div>
+          <strong>VaniEdge Engine</strong> · Everyday Access for All · Built with pure HTML5, CSS3, and JavaScript
+        </div>
+        <div class="footer-links">
+          <a href="./pitch-deck.html">Pitch Deck (16:9 PDF Ready)</a>
+          <span class="footer-sep">·</span>
+          <a href="./README.md" target="_blank">Documentation</a>
+          <span class="footer-sep">·</span>
+          <span>Deployable to GitHub Pages (0 Backend)</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification Popup -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
