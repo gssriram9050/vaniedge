@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VaniEdge Pitch Deck — Everyday Access for All</title>
+  <title>VaniEdge Pitch Deck — Team CodeForIndia</title>
   <style>
     /* ==========================================================================
-       VaniEdge Pitch Deck — 16:9 Landscape Presentation & PDF Export
+       VaniEdge 16:9 Pitch Deck (1280px x 720px Landscape PDF & Screen Export)
+       Theme: Sleek Dark Mode (#0B0F19, #3B82F6 accents, crisp white typography)
        ========================================================================== */
     :root {
       --bg-dark: #0B0F19;
       --bg-card: #111827;
-      --bg-card-glass: rgba(17, 24, 39, 0.85);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --bg-card-elevated: #161F30;
+      --border-subtle: rgba(255, 255, 255, 0.09);
       --accent-blue: #3B82F6;
       --accent-cyan: #06B6D4;
       --accent-emerald: #10B981;
@@ -31,25 +32,31 @@
       padding: 0;
     }
 
-    body {
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    html, body {
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.4;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
     }
 
-    /* Screen Deck Viewer Layout */
+    /* Screen Deck Layout */
     .deck-container {
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      padding: 1.5rem 1rem 4rem;
+      padding: 2rem 1rem 5rem;
     }
 
-    /* Persistent Floating Controls (Hidden in Print) */
+    /* Floating Navigation Controls (Hidden in Print) */
     .deck-controls {
       position: fixed;
       bottom: 24px;
@@ -59,13 +66,13 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      background: rgba(17, 24, 39, 0.9);
+      background: rgba(17, 24, 39, 0.95);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(59, 130, 246, 0.35);
       padding: 0.6rem 1.25rem;
       border-radius: 9999px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(59, 130, 246, 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(59, 130, 246, 0.25);
     }
 
     .ctrl-btn {
@@ -131,7 +138,7 @@
       text-align: center;
     }
 
-    /* 16:9 Slide Architecture */
+    /* Slides Wrapper */
     .slides-wrapper {
       width: 100%;
       max-width: 1280px;
@@ -140,155 +147,201 @@
       gap: 3rem;
     }
 
+    /* Fixed 16:9 Slide Canvas (1280x720) */
     .slide {
       position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #0E1524;
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      border-radius: 16px;
-      padding: 3.5rem 4rem;
+      width: 1280px;
+      height: 720px;
+      background: #0B0F19;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 12px;
+      padding: 3rem 3.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
       background-image: 
-        radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 10% 90%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+        radial-gradient(circle at 92% 12%, rgba(59, 130, 246, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 8% 88%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
       overflow: hidden;
     }
 
-    /* Header in Slide */
+    /* Slide Header */
     .slide-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
-    .slide-meta {
+    .slide-meta-row {
       display: flex;
       align-items: center;
       gap: 0.75rem;
+      margin-bottom: 0.4rem;
     }
 
-    .slide-tag {
+    .slide-rubric-tag {
       font-family: var(--font-mono);
       font-size: 0.75rem;
+      font-weight: 700;
       color: var(--accent-cyan);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      padding: 0.2rem 0.6rem;
+      letter-spacing: 0.08em;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      padding: 0.25rem 0.65rem;
       border-radius: 6px;
     }
 
-    .slide-title-block {
-      margin-top: 0.4rem;
+    .slide-theme-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
     }
 
     .slide-title {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(120deg, #FFFFFF, #93C5FD);
+      letter-spacing: -0.025em;
+      background: linear-gradient(120deg, #FFFFFF 30%, #93C5FD 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .slide-subtitle {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--text-muted);
-      margin-top: 0.35rem;
-      max-width: 800px;
+      margin-top: 0.25rem;
+      max-width: 950px;
+      line-height: 1.45;
     }
 
-    .slide-number {
+    .slide-number-box {
       font-family: var(--font-mono);
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.1);
-      letter-spacing: -0.05em;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.12);
+      line-height: 1;
     }
 
-    /* Slide Content Bodies */
+    /* Slide Body */
     .slide-body {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      gap: 1rem;
     }
 
-    /* Grid Layouts for Content Cards */
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-    }
-
-    .info-card {
-      background: rgba(17, 24, 39, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Content Cards */
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 1.4rem;
+      padding: 1.25rem 1.4rem;
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
     }
 
-    .info-card.highlight {
+    .card-box.blue-edge {
       border-color: rgba(59, 130, 246, 0.4);
-      background: rgba(59, 130, 246, 0.06);
+      background: rgba(17, 24, 39, 0.85);
+      box-shadow: inset 0 0 16px rgba(59, 130, 246, 0.05);
     }
 
-    .info-card.success {
+    .card-box.green-edge {
       border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.06);
+      background: rgba(17, 24, 39, 0.85);
+      box-shadow: inset 0 0 16px rgba(16, 185, 129, 0.05);
     }
 
-    .card-header-row {
+    .card-box.rose-edge {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(17, 24, 39, 0.85);
+      box-shadow: inset 0 0 16px rgba(239, 68, 68, 0.05);
+    }
+
+    .card-heading-row {
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
     .card-icon {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
     }
 
-    .card-heading {
+    .card-title {
       font-size: 1.05rem;
       font-weight: 700;
       color: #FFFFFF;
     }
 
-    .card-body-text {
+    .card-body-p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .bullet-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
       font-size: 0.85rem;
       color: var(--text-muted);
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
       line-height: 1.45;
     }
 
-    .metric-big {
+    .bullet-icon {
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      font-weight: bold;
+    }
+
+    .bullet-icon.red { color: #F87171; }
+    .bullet-icon.green { color: #34D399; }
+
+    .metric-hero {
       font-family: var(--font-mono);
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       font-weight: 800;
       color: #34D399;
       line-height: 1;
-      margin: 0.3rem 0;
+      margin: 0.2rem 0;
     }
 
     .metric-sub {
@@ -296,137 +349,133 @@
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.05em;
-    }
-
-    /* Comparison Table */
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
-    }
-
-    .compare-table th {
-      text-align: left;
-      padding: 0.6rem 0.8rem;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
       font-weight: 600;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .compare-table td {
-      padding: 0.65rem 0.8rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-    }
-
-    .badge-win {
-      color: #34D399;
-      font-weight: 700;
-      font-family: var(--font-mono);
-    }
-
-    .badge-fail {
-      color: #F87171;
-      font-family: var(--font-mono);
-    }
-
-    /* Architecture Flow Graphic */
-    .arch-flow {
+    /* Architecture Flow Banner */
+    .arch-pipeline {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: #070B12;
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      border-radius: 12px;
-      padding: 1.5rem 2rem;
-      margin-top: 1rem;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 10px;
+      padding: 1.2rem 1.6rem;
+      margin-top: 0.5rem;
     }
 
-    .arch-step {
+    .arch-node {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       flex: 1;
     }
 
-    .arch-step-icon {
-      width: 48px;
-      height: 48px;
+    .arch-node-icon {
+      width: 44px;
+      height: 44px;
       background: rgba(59, 130, 246, 0.15);
       border: 1px solid var(--accent-blue);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--accent-blue);
     }
 
-    .arch-step-title {
+    .arch-node-name {
       font-size: 0.85rem;
       font-weight: 700;
       color: #FFFFFF;
     }
 
-    .arch-step-desc {
+    .arch-node-desc {
       font-size: 0.72rem;
       color: var(--text-muted);
-    }
-
-    .arch-arrow {
-      color: var(--accent-blue);
-      font-size: 1.4rem;
-      font-weight: bold;
-      opacity: 0.6;
-      padding: 0 0.5rem;
-    }
-
-    /* Timeline Horizontal Flow */
-    .timeline-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 1rem;
-    }
-
-    .timeline-node {
-      background: rgba(17, 24, 39, 0.6);
-      border-top: 3px solid var(--accent-blue);
-      border-radius: 8px;
-      padding: 1.25rem;
-    }
-
-    .node-phase {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent-cyan);
+    }
+
+    .arch-arrow-symbol {
+      color: var(--accent-blue);
+      font-size: 1.3rem;
+      font-weight: bold;
+      opacity: 0.7;
+    }
+
+    /* Title Slide Custom Layout */
+    .title-slide-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.5rem;
+      height: 100%;
+    }
+
+    .title-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #93C5FD;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    .node-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0.3rem 0;
-      color: #FFFFFF;
+    .hero-title {
+      font-size: 3.4rem;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      background: linear-gradient(120deg, #FFFFFF 20%, #93C5FD 70%, #6EE7B7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .node-points {
-      list-style-type: none;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: #D1D5DB;
+      max-width: 860px;
+      line-height: 1.5;
+    }
+
+    .title-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+      margin-top: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .meta-item {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      margin-top: 0.4rem;
+      gap: 0.25rem;
     }
 
-    .node-points li::before {
-      content: "• ";
-      color: var(--accent-blue);
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      font-weight: 600;
     }
 
     /* Slide Footer */
@@ -434,13 +483,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 1rem;
+      padding-top: 0.85rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 0.75rem;
       color: var(--text-dim);
     }
 
-    .footer-brand {
+    .footer-left {
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -448,19 +497,14 @@
       color: var(--text-muted);
     }
 
-    /* ==========================================================================
-       Print to PDF Styles (16:9 Landscape Exact Fit)
-       ========================================================================== */
+    /* Print Styles: Exact 1280x720 16:9 full-bleed */
     @media print {
-      @page {
-        size: landscape;
-        margin: 0;
-      }
-
-      body {
+      html, body {
+        width: 1280px !important;
+        height: 720px !important;
+        margin: 0 !important;
+        padding: 0 !important;
         background-color: #0B0F19 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
       }
 
       .deck-controls {
@@ -472,42 +516,27 @@
       }
 
       .slides-wrapper {
-        max-width: none !important;
         gap: 0 !important;
       }
 
       .slide {
+        width: 1280px !important;
+        height: 720px !important;
+        max-width: 1280px !important;
+        max-height: 720px !important;
         page-break-after: always !important;
         break-after: page !important;
-        width: 100vw !important;
-        height: 100vh !important;
         border-radius: 0 !important;
         border: none !important;
-        padding: 4rem 5rem !important;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .slide {
-        aspect-ratio: auto;
-        padding: 2rem 1.5rem;
-      }
-      .grid-3, .grid-4, .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .arch-flow {
-        flex-direction: column;
-        gap: 1rem;
-      }
-      .arch-arrow {
-        transform: rotate(90deg);
+        box-shadow: none !important;
+        padding: 3rem 3.5rem !important;
       }
     }
   </style>
 </head>
 <body>
   <div class="deck-container">
-    <!-- Floating Navigation Bar -->
+    <!-- Floating Navigation Bar (Screen Only) -->
     <nav class="deck-controls">
       <a href="./index.html" class="ctrl-btn" title="Return to Live App">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -534,332 +563,290 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
 
-      <button id="printBtn" class="ctrl-btn ctrl-btn-primary" title="Export directly to 16:9 Landscape PDF via browser print">
+      <button id="printBtn" class="ctrl-btn ctrl-btn-primary" title="Export directly to 16:9 Landscape PDF (1280x720)">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
         Print / PDF
       </button>
     </nav>
 
-    <!-- Slides Presentation Deck -->
+    <!-- 5 Presentation Slides -->
     <div class="slides-wrapper">
 
       <!-- ===================================================================
-           SLIDE 1: The Problem
+           SLIDE 1: Title & Overview
            =================================================================== -->
       <section class="slide" id="slide-1">
-        <div class="slide-header">
-          <div class="slide-title-block">
-            <div class="slide-meta">
-              <span class="slide-tag">01 · The Digital Barrier</span>
-            </div>
-            <h1 class="slide-title">The Real Problem: Voice is Broken for 1.4B Indians</h1>
-            <p class="slide-subtitle">Modern AI assumes high-speed 5G, expensive recurring cloud tokens, and English keyboards. India needs offline, vernacular, zero-cloud instruction engines.</p>
+        <div class="title-slide-content">
+          <div class="title-logo-badge">
+            🎙️ Hackathon Submission · Karpagam College of Engineering
           </div>
-          <span class="slide-number">01</span>
-        </div>
+          <div>
+            <h1 class="hero-title">VaniEdge</h1>
+            <p class="hero-subtitle">Ultra-Lightweight Offline-First Voice-to-Instruction Engine for Indian Developers and Everyday Users</p>
+          </div>
 
-        <div class="slide-body">
-          <div class="grid-3">
-            <div class="info-card">
-              <div class="card-header-row">
-                <span class="card-icon">📶</span>
-                <h3 class="card-heading">Connectivity Divide</h3>
-              </div>
-              <div class="metric-big" style="color: #F87171;">68%</div>
-              <p class="card-body-text">Of rural and Tier-3 users experience intermittent 2G/3G connectivity drops or zero data packages, causing traditional cloud speech APIs to timeout.</p>
+          <div class="title-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Team &amp; College</span>
+              <span class="meta-value">Team CodeForIndia<br><span style="color: #9CA3AF; font-size: 0.85rem;">Sriram G S · RK Pranav · Cibi K</span><br><span style="color: #60A5FA; font-size: 0.8rem;">Karpagam College of Engineering, Tamil Nadu</span></span>
             </div>
 
-            <div class="info-card">
-              <div class="card-header-row">
-                <span class="card-icon">⏱️</span>
-                <h3 class="card-heading">The Cloud Latency Tax</h3>
-              </div>
-              <div class="metric-big" style="color: #FBBF24;">800ms+</div>
-              <p class="card-body-text">Round-trip cloud transcription introduces frustrating lag, socket disconnections, and massive data consumption over low-bandwidth mobile devices.</p>
+            <div class="meta-item">
+              <span class="meta-label">Hackathon Track &amp; Theme</span>
+              <span class="meta-value">Everyday Access for All<br><span style="color: #34D399; font-size: 0.85rem;">India Runs on Voice · Zero Cloud Keys</span></span>
             </div>
 
-            <div class="info-card">
-              <div class="card-header-row">
-                <span class="card-icon">🛡️</span>
-                <h3 class="card-heading">Privacy &amp; Data Sovereignity</h3>
-              </div>
-              <div class="metric-big" style="color: #60A5FA;">100% Cloud</div>
-              <p class="card-body-text">Proprietary voice APIs transmit intimate citizen conversations and biometric audio to remote overseas servers, violating India's DPDP Act 2023 principles.</p>
+            <div class="meta-item">
+              <span class="meta-label">Live Deployment &amp; Repo</span>
+              <span class="meta-value">gssriram9050.github.io/vaniedge<br><span style="color: #9CA3AF; font-size: 0.85rem;">github.com/gssriram9050/vaniedge</span></span>
             </div>
           </div>
         </div>
 
         <div class="slide-footer">
-          <div class="footer-brand">
+          <div class="footer-left">
             <span>🎙️ VaniEdge</span>
-            <span>· Everyday Access for All</span>
+            <span>· Team CodeForIndia</span>
           </div>
-          <div>Problem Statement · Slide 1 of 5</div>
+          <div>Slide 1 of 5 · Official Pitch Deck</div>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 2: Target Users
+           SLIDE 2: 1. Problem and Solution
            =================================================================== -->
       <section class="slide" id="slide-2">
         <div class="slide-header">
-          <div class="slide-title-block">
-            <div class="slide-meta">
-              <span class="slide-tag">02 · Target Users</span>
+          <div>
+            <div class="slide-meta-row">
+              <span class="slide-rubric-tag">Rubric 1 · Problem &amp; Solution</span>
+              <span class="slide-theme-tag">Everyday Access for All</span>
             </div>
-            <h1 class="slide-title">Target Users: 5M+ Indian Developers, Students &amp; Everyday Users</h1>
-            <p class="slide-subtitle">Engineered for builders, learners, and creators on standard everyday laptops who need instant, private, offline-first voice instructions.</p>
+            <h2 class="slide-title">1. Problem &amp; Solution: Breaking the Cloud Voice Barrier</h2>
+            <p class="slide-subtitle">Cloud voice-to-AI tools fail users on spotty college Wi-Fi, charge USD subscriptions, and leak private code.</p>
           </div>
-          <span class="slide-number">02</span>
+          <span class="slide-number-box">02</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <!-- Problem Card -->
+            <div class="card-box rose-edge">
+              <div class="card-heading-row">
+                <span class="card-icon">⚠️</span>
+                <h3 class="card-title" style="color: #F87171;">The Problem with Cloud Voice-to-AI</h3>
+              </div>
+              <ul class="bullet-list">
+                <li><span class="bullet-icon red">✗</span> <strong>Continuous High-Speed Internet:</strong> Rural campuses, hostel Wi-Fi, and 2G/3G connections drop socket connections mid-sentence.</li>
+                <li><span class="bullet-icon red">✗</span> <strong>Recurring USD Subscriptions:</strong> Cloud STT APIs (OpenAI Whisper Cloud, Google Speech) charge per-minute dollars with credit card locks.</li>
+                <li><span class="bullet-icon red">✗</span> <strong>High Network Latency Tax:</strong> 800ms to 1,500ms round-trip server ping destroys instant coding flow.</li>
+                <li><span class="bullet-icon red">✗</span> <strong>Privacy &amp; Data Leaks:</strong> Sensitive software architecture, personal prompts, and biometric speech are shipped to remote overseas cloud servers.</li>
+              </ul>
+            </div>
+
+            <!-- Solution Card -->
+            <div class="card-box green-edge">
+              <div class="card-heading-row">
+                <span class="card-icon">⚡</span>
+                <h3 class="card-title" style="color: #34D399;">The VaniEdge Offline-First Solution</h3>
+              </div>
+              <ul class="bullet-list">
+                <li><span class="bullet-icon green">✓</span> <strong>Push-to-Talk &amp; Spacebar Shortcut:</strong> Instant voice capture with dynamic Web Audio API frequency visualizer.</li>
+                <li><span class="bullet-icon green">✓</span> <strong>Sub-100ms Local Execution:</strong> Native client-side speech recognition runs in browser RAM with zero cloud API keys.</li>
+                <li><span class="bullet-icon green">✓</span> <strong>Clean Prompt Normalization:</strong> Strips conversational fillers ("um", "uh", "like", "basically") into structured AI prompts.</li>
+                <li><span class="bullet-icon green">✓</span> <strong>Native Voice Reply &amp; Auto-Copy:</strong> SpeechSynthesis confirmation ("Transcribed in 48 ms") and automatic clipboard copy.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <div class="footer-left">
+            <span>🎙️ VaniEdge</span>
+            <span>· Problem &amp; Solution</span>
+          </div>
+          <div>Slide 2 of 5 · Official Pitch Deck</div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 3: 2. Who It Is For
+           =================================================================== -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <div>
+            <div class="slide-meta-row">
+              <span class="slide-rubric-tag">Rubric 2 · Target Audience</span>
+              <span class="slide-theme-tag">Tier-1, Tier-2 &amp; Tier-3 India</span>
+            </div>
+            <h2 class="slide-title">2. Who It Is For: 5–6 Million Indian Builders &amp; Students</h2>
+            <p class="slide-subtitle">Engineered specifically for developers and learners operating on standard 8 GB RAM consumer laptops.</p>
+          </div>
+          <span class="slide-number-box">03</span>
         </div>
 
         <div class="slide-body">
           <div class="grid-4">
-            <div class="info-card highlight">
-              <div class="card-header-row">
-                <span class="card-icon">💻</span>
-                <h3 class="card-heading">Indian Developers</h3>
-              </div>
-              <div class="metric-big">5M+</div>
-              <div class="metric-sub">Active Coders</div>
-              <p class="card-body-text">Dictating complex logic, code prompts, terminal commands, and issue descriptions without reaching for expensive cloud tokens or leaking proprietary code.</p>
+            <div class="card-box blue-edge">
+              <span class="card-icon">💻</span>
+              <div class="metric-hero">5–6M</div>
+              <span class="metric-sub">Indian Software Developers</span>
+              <p class="card-body-p">Coders dictating logic, complex SQL queries, and bug reports directly into AI prompts without keyboard strain or subscription paywalls.</p>
             </div>
 
-            <div class="info-card">
-              <div class="card-header-row">
-                <span class="card-icon">🎓</span>
-                <h3 class="card-heading">Engineering Students</h3>
-              </div>
-              <div class="metric-big">4.2M+</div>
-              <div class="metric-sub">College Learners</div>
-              <p class="card-body-text">Running on standard budget laptops in dorm rooms and campus labs with spotty hostel Wi-Fi, drafting research prompts and vernacular project documentation.</p>
+            <div class="card-box blue-edge">
+              <span class="card-icon">🎓</span>
+              <div class="metric-hero">4.2M+</div>
+              <span class="metric-sub">Engineering Students</span>
+              <p class="card-body-p">Students in hostel rooms and campus labs in Coimbatore, Madurai, Bhopal, and Jaipur with patchy Wi-Fi dictating lab assignments and project specs.</p>
             </div>
 
-            <div class="info-card">
-              <div class="card-header-row">
-                <span class="card-icon">🇮🇳</span>
-                <h3 class="card-heading">Vernacular Builders</h3>
-              </div>
-              <div class="metric-big">10M+</div>
-              <div class="metric-sub">Regional Creators</div>
-              <p class="card-body-text">Switching between Indian English (Hinglish/Tanglish), Tamil, and Hindi for everyday workflows without keyboard friction or dialect recognition failure.</p>
+            <div class="card-box blue-edge">
+              <span class="card-icon">🚀</span>
+              <div class="metric-hero">100K+</div>
+              <span class="metric-sub">Indie Vibe Coders</span>
+              <p class="card-body-p">Solo founders and builders speaking free-form architectural thoughts that VaniEdge normalizes into clean AI instructions.</p>
             </div>
 
-            <div class="info-card success">
-              <div class="card-header-row">
-                <span class="card-icon">⚡</span>
-                <h3 class="card-heading">Standard Laptops</h3>
-              </div>
-              <div class="metric-big" style="color: #34D399;">100%</div>
-              <div class="metric-sub">Hardware Compatibility</div>
-              <p class="card-body-text">Runs smoothly on entry-level i3/Celeron machines with zero heavy CUDA GPU dependencies and zero node_modules compilation overhead.</p>
+            <div class="card-box green-edge">
+              <span class="card-icon">🛡️</span>
+              <div class="metric-hero">8 GB</div>
+              <span class="metric-sub">Standard Consumer Laptops</span>
+              <p class="card-body-p">Requires zero heavy GPU rigs, zero CUDA compilation, and zero cloud tokens. Runs on budget i3/i5 laptops in everyday Indian conditions.</p>
             </div>
           </div>
         </div>
 
         <div class="slide-footer">
-          <div class="footer-brand">
+          <div class="footer-left">
             <span>🎙️ VaniEdge</span>
-            <span>· Everyday Access for All</span>
+            <span>· Target Users</span>
           </div>
-          <div>Target Users (Developers &amp; Students) · Slide 2 of 5</div>
+          <div>Slide 3 of 5 · Official Pitch Deck</div>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 3: Solution & Live Architecture
-           =================================================================== -->
-      <section class="slide" id="slide-3">
-        <div class="slide-header">
-          <div class="slide-title-block">
-            <div class="slide-meta">
-              <span class="slide-tag">03 · Solution Architecture</span>
-            </div>
-            <h1 class="slide-title">Solution: Ultra-Lightweight Zero-Cloud Architecture</h1>
-            <p class="slide-subtitle">VaniEdge moves the entire voice-to-instruction pipeline into browser memory via client-side Web Audio &amp; Speech APIs.</p>
-          </div>
-          <span class="slide-number">03</span>
-        </div>
-
-        <div class="slide-body">
-          <div class="arch-flow">
-            <div class="arch-step">
-              <div class="arch-step-icon">🎤</div>
-              <div class="arch-step-title">Audio Capture</div>
-              <div class="arch-step-desc">Web Audio API · AnalyserNode<br>Hold-to-Talk or Spacebar</div>
-            </div>
-
-            <div class="arch-arrow">➔</div>
-
-            <div class="arch-step">
-              <div class="arch-step-icon">⚡</div>
-              <div class="arch-step-title">Client-Side ASR</div>
-              <div class="arch-step-desc">Web Speech Engine<br>en-IN, ta-IN, hi-IN Native</div>
-            </div>
-
-            <div class="arch-arrow">➔</div>
-
-            <div class="arch-step">
-              <div class="arch-step-icon">🧹</div>
-              <div class="arch-step-title">Clean Prompt Engine</div>
-              <div class="arch-step-desc">Deterministic regex filter<br>Strips filler words into AI spec</div>
-            </div>
-
-            <div class="arch-arrow">➔</div>
-
-            <div class="arch-step">
-              <div class="arch-step-icon">🔊</div>
-              <div class="arch-step-title">Action &amp; Feedback</div>
-              <div class="arch-step-desc">Auto-clipboard copy<br>Local SpeechSynthesis (ms latency)</div>
-            </div>
-          </div>
-
-          <div class="grid-3" style="margin-top: 1.25rem;">
-            <div class="info-card highlight">
-              <div class="card-heading" style="color: #93C5FD;">Sub-100ms Execution</div>
-              <p class="card-body-text">Instant real-time transcription with continuous interim results, zero round-trip network ping, and millisecond execution tracking.</p>
-            </div>
-            <div class="info-card success">
-              <div class="card-heading" style="color: #6EE7B7;">Resilient Offline Simulation</div>
-              <p class="card-body-text">Built-in synthetic fallback ensures seamless demonstration and testing even when microphone permissions or network is unavailable.</p>
-            </div>
-            <div class="info-card">
-              <div class="card-heading">Zero Server Overhead</div>
-              <p class="card-body-text">Static assets hosted for $0 on GitHub Pages. Scales infinitely to millions of concurrent users with zero infrastructure cost.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-footer">
-          <div class="footer-brand">
-            <span>🎙️ VaniEdge</span>
-            <span>· Everyday Access for All</span>
-          </div>
-          <div>Architecture · Slide 3 of 5</div>
-        </div>
-      </section>
-
-      <!-- ===================================================================
-           SLIDE 4: Dependencies & Privacy Edge
+           SLIDE 4: 3. What It Depends On & Fallback Plan
            =================================================================== -->
       <section class="slide" id="slide-4">
         <div class="slide-header">
-          <div class="slide-title-block">
-            <div class="slide-meta">
-              <span class="slide-tag">04 · Engineering &amp; Compliance</span>
+          <div>
+            <div class="slide-meta-row">
+              <span class="slide-rubric-tag">Rubric 3 · Dependencies &amp; Resilience</span>
+              <span class="slide-theme-tag">Zero Cloud Keys</span>
             </div>
-            <h1 class="slide-title">The Engineering Edge: 0 Dependencies · 100% Privacy</h1>
-            <p class="slide-subtitle">No node_modules bloat, no secret API key leaks, and complete alignment with the Digital Personal Data Protection (DPDP) Act 2023.</p>
+            <h2 class="slide-title">3. Dependencies &amp; Resilient Fallback Architecture</h2>
+            <p class="slide-subtitle">Zero paid third-party APIs. Immune to quota depletion, billing spikes, and remote server outages.</p>
           </div>
-          <span class="slide-number">04</span>
+          <span class="slide-number-box">04</span>
         </div>
 
         <div class="slide-body">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th>Evaluation Dimension</th>
-                <th>Standard Cloud Voice APIs (Cloud STT)</th>
-                <th>VaniEdge Engine (Offline-First Edge)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>External Dependencies</strong></td>
-                <td>SDK packages, heavy npm dependencies, auth middleware</td>
-                <td><span class="badge-win">Zero (0) Dependencies · Pure Vanilla Web APIs</span></td>
-              </tr>
-              <tr>
-                <td><strong>API Keys &amp; Secrets</strong></td>
-                <td>Requires paid API keys, credit cards, env variables</td>
-                <td><span class="badge-win">Zero Keys · 100% Free · No backend needed</span></td>
-              </tr>
-              <tr>
-                <td><strong>Data Privacy &amp; Biometrics</strong></td>
-                <td>Voice streamed to external cloud servers; logged for training</td>
-                <td><span class="badge-win">100% Local in Browser Memory · Zero telemetry</span></td>
-              </tr>
-              <tr>
-                <td><strong>Compliance</strong></td>
-                <td>Complex cross-border data transfer risk</td>
-                <td><span class="badge-win">DPDP Act 2023 Compliant by Design</span></td>
-              </tr>
-              <tr>
-                <td><strong>Deployment Cost</strong></td>
-                <td>$0.024+ per minute transcriber bills</td>
-                <td><span class="badge-win">$0.00 / Month (Free on GitHub Pages)</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="arch-pipeline">
+            <div class="arch-node">
+              <div class="arch-node-icon">🎤</div>
+              <div class="arch-node-name">Web Audio API</div>
+              <div class="arch-node-desc">AnalyserNode · Canvas Wave</div>
+            </div>
+            <div class="arch-arrow-symbol">➔</div>
+            <div class="arch-node">
+              <div class="arch-node-icon">⚡</div>
+              <div class="arch-node-name">Web Speech Engine</div>
+              <div class="arch-node-desc">en-IN, ta-IN, hi-IN Local</div>
+            </div>
+            <div class="arch-arrow-symbol">➔</div>
+            <div class="arch-node">
+              <div class="arch-node-icon">🧹</div>
+              <div class="arch-node-name">Clean Prompt Engine</div>
+              <div class="arch-node-desc">Regex Normalization Spec</div>
+            </div>
+            <div class="arch-arrow-symbol">➔</div>
+            <div class="arch-node">
+              <div class="arch-node-icon">🔊</div>
+              <div class="arch-node-name">Native Voice Reply</div>
+              <div class="arch-node-desc">window.speechSynthesis</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 0.75rem;">
+            <div class="card-box">
+              <h4 class="card-title" style="color: #93C5FD;">Open Web Standards &amp; Docker Hosting</h4>
+              <p class="card-body-p">Built on 100% open web standards (W3C Web Speech &amp; Audio). Packaged with lightweight <strong>Nginx/Docker</strong> for one-command local or server deployment (<code>docker compose up</code> on port 3000).</p>
+            </div>
+
+            <div class="card-box green-edge">
+              <h4 class="card-title" style="color: #34D399;">Fallback Plan (If Dependencies Stop Working)</h4>
+              <p class="card-body-p"><strong>Zero API cost risk:</strong> Price hikes can never affect VaniEdge. If browser ASR is disabled, VaniEdge falls back to <strong>quantized ONNX/WASM speech models (Whisper-tiny/Moonshine)</strong>, instant offline simulation, and real-time keyboard editing.</p>
+            </div>
+          </div>
         </div>
 
         <div class="slide-footer">
-          <div class="footer-brand">
+          <div class="footer-left">
             <span>🎙️ VaniEdge</span>
-            <span>· Everyday Access for All</span>
+            <span>· Dependencies &amp; Fallback</span>
           </div>
-          <div>Privacy &amp; Engineering · Slide 4 of 5</div>
+          <div>Slide 4 of 5 · Official Pitch Deck</div>
         </div>
       </section>
 
       <!-- ===================================================================
-           SLIDE 5: Launch Plan
+           SLIDE 5: 4. Launch Plan
            =================================================================== -->
       <section class="slide" id="slide-5">
         <div class="slide-header">
-          <div class="slide-title-block">
-            <div class="slide-meta">
-              <span class="slide-tag">05 · Launch Plan</span>
+          <div>
+            <div class="slide-meta-row">
+              <span class="slide-rubric-tag">Rubric 4 · Go-to-Market Strategy</span>
+              <span class="slide-theme-tag">Open Source &amp; Desktop</span>
             </div>
-            <h1 class="slide-title">Launch Plan: Community-Driven Open Source Adoption</h1>
-            <p class="slide-subtitle">A hyper-focused rollout strategy: from zero-cost GitHub release to Indian engineering colleges and offline desktop utilities.</p>
+            <h2 class="slide-title">4. Launch Plan: From College Campuses to Desktop Air-Gap</h2>
+            <p class="slide-subtitle">A practical 3-phase rollout starting in Tamil Nadu engineering campuses and scaling nationwide.</p>
           </div>
-          <span class="slide-number">05</span>
+          <span class="slide-number-box">05</span>
         </div>
 
         <div class="slide-body">
-          <div class="timeline-strip">
-            <div class="timeline-node">
-              <div class="node-phase">Phase 1 · Immediate</div>
-              <div class="node-title">Open-Source GitHub Release</div>
-              <ul class="node-points">
-                <li>100% MIT-licensed open source release on GitHub</li>
-                <li>Zero-dependency GitHub Pages deployment ready in 1 click</li>
-                <li>Comprehensive documentation with live browser demo fallback</li>
-                <li>Pre-configured for en-IN, ta-IN, and hi-IN out of the box</li>
+          <div class="grid-3">
+            <div class="card-box blue-edge">
+              <span class="slide-rubric-tag" style="align-self: flex-start;">Phase 1 · Weeks 1–2</span>
+              <h3 class="card-title" style="margin-top: 0.2rem;">Open Source &amp; Campus Workshops</h3>
+              <ul class="bullet-list" style="margin-top: 0.4rem;">
+                <li><span class="bullet-icon">•</span> MIT-licensed GitHub release + live GitHub Pages deployment.</li>
+                <li><span class="bullet-icon">•</span> Hands-on student workshops at <strong>Karpagam College of Engineering</strong> and Coimbatore developer clubs.</li>
+                <li><span class="bullet-icon">•</span> Community open-source bounties for regional Tamil/Hindi slang dictionaries.</li>
               </ul>
             </div>
 
-            <div class="timeline-node" style="border-top-color: var(--accent-cyan);">
-              <div class="node-phase">Phase 2 · 30-60 Days</div>
-              <div class="node-title">College Developer Communities</div>
-              <ul class="node-points">
-                <li>Campus hackathons across IITs, NITs, and regional engineering colleges</li>
-                <li>Student developer workshops on edge Web Audio &amp; Web Speech APIs</li>
-                <li>Open-source contribution bounties for Indian regional dialect packs</li>
-                <li>Integration into campus AI clubs and coding bootcamps</li>
+            <div class="card-box blue-edge">
+              <span class="slide-rubric-tag" style="align-self: flex-start; color: var(--accent-cyan); border-color: var(--accent-cyan);">Phase 2 · Weeks 3–6</span>
+              <h3 class="card-title" style="margin-top: 0.2rem;">Chrome Extension for AI IDEs</h3>
+              <ul class="bullet-list" style="margin-top: 0.4rem;">
+                <li><span class="bullet-icon">•</span> Manifest V3 extension for 1-click voice-to-prompt insertion.</li>
+                <li><span class="bullet-icon">•</span> Native floating microphone bubble inside Claude, ChatGPT, Cursor Web, and v0.dev.</li>
+                <li><span class="bullet-icon">•</span> Context-aware instruction formatting with zero copy-pasting.</li>
               </ul>
             </div>
 
-            <div class="timeline-node" style="border-top-color: var(--accent-emerald);">
-              <div class="node-phase">Phase 3 · Scale</div>
-              <div class="node-title">Lightweight Desktop Wrapper Roadmap</div>
-              <ul class="node-points">
-                <li>Tauri / Electron ultra-lightweight offline desktop tray application</li>
-                <li>System-wide hotkey dictation directly into VS Code &amp; terminals</li>
-                <li>Local SQLite prompt history and offline vector snippets</li>
-                <li>100% private everyday voice workflow for millions of developers</li>
+            <div class="card-box green-edge">
+              <span class="slide-rubric-tag" style="align-self: flex-start; color: #34D399; border-color: #34D399;">Phase 3 · Months 2–3</span>
+              <h3 class="card-title" style="margin-top: 0.2rem;">Tauri Desktop App (100% Air-Gapped)</h3>
+              <ul class="bullet-list" style="margin-top: 0.4rem;">
+                <li><span class="bullet-icon">•</span> Ultra-lightweight cross-platform wrapper written in Rust &amp; Tauri.</li>
+                <li><span class="bullet-icon">•</span> System-wide hotkey dictation directly into VS Code &amp; terminals.</li>
+                <li><span class="bullet-icon">•</span> Bundled quantized local <strong>Whisper-tiny / Moonshine</strong> weights for 100% offline air-gapped security.</li>
               </ul>
             </div>
           </div>
         </div>
 
         <div class="slide-footer">
-          <div class="footer-brand">
+          <div class="footer-left">
             <span>🎙️ VaniEdge</span>
-            <span>· Everyday Access for All</span>
+            <span>· Launch Plan</span>
           </div>
-          <div>Launch Plan (Open Source &amp; College Roadmap) · Slide 5 of 5</div>
+          <div>Slide 5 of 5 · Official Pitch Deck</div>
         </div>
       </section>
 
@@ -904,7 +891,6 @@
         });
       });
 
-      // Keyboard Arrow Navigation
       window.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'Space') {
           e.preventDefault();
@@ -912,17 +898,13 @@
         } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
           e.preventDefault();
           goToSlide(currentSlide - 1);
-        } else if (e.key === 'p' && (e.ctrlKey || e.metaKey)) {
-          // Allow default Ctrl+P to trigger print
         }
       });
 
-      // Print Button triggers 16:9 Landscape PDF Export
       printBtn.addEventListener('click', () => {
         window.print();
       });
 
-      // Intersection Observer to update counter on manual scroll
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
