@@ -1,5 +1,5 @@
 # VaniEdge — Offline-First Voice-to-Instruction Engine
-> **Hackathon Theme:** Everyday Access for All — India Runs on Voice  
+> **Hackathon Track:** Everyday Access for All — India Runs on Voice (*Scaler × Wispr Flow*)  
 > **Team:** CodeForIndia (Sriram G S, RK Pranav, Cibi K — Karpagam College of Engineering, Tamil Nadu)  
 > **Live Demo:** [https://gssriram9050.github.io/vaniedge/](https://gssriram9050.github.io/vaniedge/)  
 > **Pitch Deck (16:9 PDF Ready):** [https://gssriram9050.github.io/vaniedge/pitch-deck.html](https://gssriram9050.github.io/vaniedge/pitch-deck.html)  
@@ -9,6 +9,7 @@
 [![Privacy: 100% Local](https://img.shields.io/badge/Privacy-100%25%20Local-10B981?style=for-the-badge&logo=shield)](https://gssriram9050.github.io/vaniedge/)
 [![Docker: 3000:80 Ready](https://img.shields.io/badge/Docker-Ready%20(Port%203000)-2496ED?style=for-the-badge&logo=docker)](https://github.com/gssriram9050/vaniedge)
 [![Dependencies: 0](https://img.shields.io/badge/Dependencies-0%20(Pure%20Vanilla)-06B6D4?style=for-the-badge)](https://gssriram9050.github.io/vaniedge/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](./LICENSE)
 [![Compliance: India DPDP 2023](https://img.shields.io/badge/Compliance-DPDP%202023-F59E0B?style=for-the-badge)](https://gssriram9050.github.io/vaniedge/)
 
 ---

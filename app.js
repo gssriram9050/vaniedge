@@ -641,9 +641,28 @@
     if (isRecording) stopRecording();
   });
 
-  // Hold-to-Talk via Spacebar
+  // Global Keyboard Shortcuts: Spacebar (Push-to-Talk), Esc (Clear/Reset), Ctrl/Cmd+C (Quick Copy)
   window.addEventListener('keydown', (e) => {
-    // Only trigger if not actively typing inside the textarea or selecting
+    // Escape key: Reset / clear transcript
+    if (e.key === 'Escape') {
+      if (rawTranscript) {
+        rawTranscript = '';
+        renderOutput();
+        showToast('Transcript cleared (Esc)', 'info');
+      }
+      return;
+    }
+
+    // Ctrl+C or Cmd+C when not selecting inside textarea: Quick Copy instruction
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'C')) {
+      if (document.activeElement !== transcriptOutput) {
+        if (transcriptOutput.value.trim()) {
+          copyToClipboard(transcriptOutput.value, true);
+        }
+      }
+    }
+
+    // Spacebar: Push-to-Talk (only when not actively typing inside textarea or select dropdown)
     if (e.code === 'Space' && document.activeElement !== transcriptOutput && document.activeElement !== langSelect) {
       e.preventDefault();
       if (!spacebarPressed && !isRecording && !isSimulating) {
